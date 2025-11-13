@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Solicitud de traslado - ASCENSORES ASTECA</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+
+<body>
+
+    <div class="container" id="formulario">
+        <h2>ASCENSORES ASTECA SOCIEDAD ANÓNIMA CERRADA</h2>
+        <p>RUC: 20613396338</p>
+
+        <div class="header">
+            <div><strong>N°</strong> <span id="numero">000041</span></div>
+            <div><strong>Solicitud de traslado</strong></div>
+        </div>
+
+        <div class="info">
+            <label>Técnico:</label>
+            <select id="tecnico">
+                <option value="">-- Seleccionar técnico --</option>
+            </select>
+
+            <label>DNI:</label>
+            <input type="text" id="dni" readonly>
+
+            <label>Fecha solicitud:</label>
+            <input type="date" id="fecha_solicitud">
+
+            <label>Fecha entrega:</label>
+            <input type="date" id="fecha_entrega">
+        </div>
+
+        <table id="tabla-articulos">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Descripción</th>
+                    <th>Código</th>
+                    <th>UND</th>
+                    <th>Cantidad</th>
+                </tr>
+            </thead>
+            <tbody id="body-articulos">
+                <tr>
+                    <td>1</td>
+                    <td><input class="descripcion" type="text" placeholder="Buscar artículo..."></td>
+                    <!-- 🔹 Celdas editables manualmente -->
+                    <td contenteditable="true" class="codigo editable" placeholder="Código..."></td>
+                    <td contenteditable="true" class="und editable" placeholder="UND..."></td>
+                    <td><input class="cantidad" type="number" min="0" value="0"></td>
+                </tr>
+            </tbody>
+
+        </table>
+
+        <button id="agregar-fila">➕ Agregar fila</button>
+
+        <div class="total">
+            <strong>Total de artículos: </strong><span id="total">0</span>
+        </div>
+        <!-- 🔹 Campo de notas -->
+        <div class="notas">
+            <label for="notas"><strong>Notas:</strong></label>
+            <textarea id="notas" rows="3" placeholder="Escribe observaciones o comentarios..."></textarea>
+        </div>
+
+        <div class="acciones">
+            <button id="vista-previa">👁️ Vista previa</button>
+            <button id="exportar-pdf">📄 Exportar PDF</button>
+        </div>
+
+    </div>
+
+    <!-- Plantilla azul para PDF -->
+    <div id="plantillaPDF" class="oculto">
+        <div class="plantilla">
+            <h3>ASCENSORES ASTECA SOCIEDAD ANÓNIMA CERRADA</h3>
+            <p>RUC: 20613396338</p>
+            <div class="titulo">
+                <span>N° <span id="pdf-numero"></span></span>
+                <strong>Solicitud de traslado</strong>
+            </div>
+
+            <table class="tabla-info">
+                <tr>
+                    <td><strong>Técnico:</strong> <span id="pdf-tecnico"></span></td>
+                    <td><strong>Fecha solicitud:</strong> <span id="pdf-fecha-solicitud"></span></td>
+                    <td><strong>Fecha entrega:</strong> <span id="pdf-fecha-entrega"></span></td>
+                </tr>
+                <tr>
+                    <td><strong>DNI:</strong> <span id="pdf-dni"></span></td>
+                    <td colspan="2"></td>
+                </tr>
+            </table>
+
+            <p><strong>Almacén de entrada:</strong> MANTTO - ASCENSORES ASTECA SAC</p>
+
+            <table class="tabla-articulos" id="pdf-articulos">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Número de artículo</th>
+                        <th>Descripción</th>
+                        <th>UND</th>
+                        <th>Cantidad</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+
+            <div class="total-pdf">
+                <strong>TOTAL:</strong> <span id="pdf-total">0</span>
+            </div>
+
+            <!-- 🔹 Sección de notas en el PDF -->
+            <div class="notas-pdf">
+                <strong>Notas:</strong>
+                <p id="pdf-notas"></p>
+            </div>
+
+        </div>
+    </div>
+
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>
